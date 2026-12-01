@@ -1,9 +1,9 @@
-import { products } from "../../data/products";
+import { products, sortByNewest } from "../../data/products";
 import ProductGrid from "../../components/QuickView/ProductGrid";
 
 export default function LuxuryPretPage() {
-  const luxuryProducts = products.filter(
-    (p) => p.category.toLowerCase() === "luxury-pret"
+  const luxuryProducts = sortByNewest(
+    products.filter((p) => p.category.toLowerCase() === "luxury-pret")
   );
 
   return (

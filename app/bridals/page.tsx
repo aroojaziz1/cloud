@@ -1,9 +1,9 @@
-import { products } from "../../data/products";
+import { products, sortByNewest } from "../../data/products";
 import ProductGrid from "../../components/QuickView/ProductGrid";
 
 export default function BridalsPage() {
-  const bridalProducts = products.filter(
-    (p) => p.category.toLowerCase() === "bridal"
+  const bridalProducts = sortByNewest(
+    products.filter((p) => p.category.toLowerCase() === "bridal")
   );
 
   return (

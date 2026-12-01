@@ -37,7 +37,7 @@ const BestSellersSlider = () => {
     .slice(0, 10); 
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 bg-white overflow-x-clip">
       <div className="container mx-auto text-center">
         <div className="mb-12">
           <h2 className="text-[24px] font-serif font-normal text-[#171717] mb-2 uppercase tracking-widest">

@@ -1365,3 +1365,5 @@ export const products = [
 
 
 ];
+
+export const sortByNewest = (list) => [...list].sort((a, b) => b.id - a.id);

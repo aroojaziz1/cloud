@@ -1,4 +1,4 @@
-import { products } from "../../../data/products";
+import { products, sortByNewest } from "../../../data/products";
 import ProductGrid from "../../../components/QuickView/ProductGrid";
 import { notFound } from "next/navigation";
 
@@ -22,10 +22,12 @@ export async function generateStaticParams() {
 export default async function LuxurySubCategory({ params }: PageProps) {
   const { subcategory } = await params;
 
-  const filtered = products.filter(
-    (p) =>
-      p.category.toLowerCase() === "luxury-pret" &&
-      p.subcategory?.toLowerCase() === subcategory?.toLowerCase()
+  const filtered = sortByNewest(
+    products.filter(
+      (p) =>
+        p.category.toLowerCase() === "luxury-pret" &&
+        p.subcategory?.toLowerCase() === subcategory?.toLowerCase()
+    )
   );
 
   if (filtered.length === 0) notFound();
